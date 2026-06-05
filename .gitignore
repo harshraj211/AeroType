@@ -1,0 +1,9 @@
+node_modules/
+server.log
+server.err.log
+daily-challenge-board.json
+.env
+.env.*
+dist/
+.DS_Store
+Thumbs.db
