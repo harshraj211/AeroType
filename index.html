@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroType - Multiplayer Typing Test, Daily Challenge, and Code Practice</title>
+  <meta name="description" content="AeroType is a fast typing test with daily challenges, custom text practice, code typing, quote mode, friend lobbies, and public multiplayer races.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="application-name" content="AeroType">
+  <meta name="apple-mobile-web-app-title" content="AeroType">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="__PAGE_URL__">
+  <meta property="og:site_name" content="AeroType">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AeroType - Multiplayer Typing Test, Daily Challenge, and Code Practice">
+  <meta property="og:description" content="Practice typing with custom text, code snippets, quotes, daily challenges, and real-time races with friends or public matchmaking.">
+  <meta property="og:url" content="__PAGE_URL__">
+  <meta property="og:image" content="__SITE_URL__/icons/aerotype-icon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AeroType - Multiplayer Typing Test, Daily Challenge, and Code Practice">
+  <meta name="twitter:description" content="Practice typing with custom text, code snippets, quotes, daily challenges, and real-time races.">
+  <meta name="twitter:image" content="__SITE_URL__/icons/aerotype-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/aerotype-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "AeroType",
+          "url": "__SITE_URL__",
+          "description": "A typing test web app with multiplayer races, daily challenges, quotes, code practice, and custom text."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "AeroType",
+          "url": "__SITE_URL__",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Any",
+          "description": "A multiplayer typing test with daily challenges, custom text practice, code typing, quote mode, and public races.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Typing test",
+            "Daily challenge",
+            "Code typing practice",
+            "Custom text mode",
+            "Friend lobbies",
+            "Public multiplayer races"
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Header Section with Navigation and Themes -->
+  <header>
+    <div class="logo" id="logo-btn">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <rect x="3.5" y="5.5" width="25" height="21" rx="6"></rect>
+          <path d="M9 13h6l3-4 5 6"></path>
+          <path d="M20 15h4"></path>
+          <path d="M8.5 20h3"></path>
+          <path d="M14.5 20h3"></path>
+          <path d="M20.5 20h3"></path>
+        </svg>
+      </span>
+      <span class="logo-word">AeroType</span>
+    </div>
+    
+    <nav class="nav-tabs">
+      <button class="tab-btn active" id="tab-single" data-target="view-single">
+        <span>1</span> Single
+      </button>
+      <button class="tab-btn" id="tab-friend" data-target="view-friend">
+        <span>2</span> Friend
+      </button>
+      <button class="tab-btn" id="tab-random" data-target="view-random">
+        <span>3</span> Public
+      </button>
+    </nav>
+    
+    <div class="header-actions">
+      <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Open settings">
+        <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.04.04a2.05 2.05 0 0 1-2.9 2.9l-.04-.04a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2.05 2.05 0 0 1-4.1 0v-.06A1.7 1.7 0 0 0 8.8 19.4a1.7 1.7 0 0 0-1.88.34l-.04.04a2.05 2.05 0 0 1-2.9-2.9l.04-.04A1.7 1.7 0 0 0 4.36 15 1.7 1.7 0 0 0 2.8 13.97h-.06a2.05 2.05 0 0 1 0-4.1h.06A1.7 1.7 0 0 0 4.36 8.8a1.7 1.7 0 0 0-.34-1.88l-.04-.04a2.05 2.05 0 0 1 2.9-2.9l.04.04A1.7 1.7 0 0 0 8.8 4.36a1.7 1.7 0 0 0 1.03-1.56v-.06a2.05 2.05 0 0 1 4.1 0v.06A1.7 1.7 0 0 0 15 4.36a1.7 1.7 0 0 0 1.88-.34l.04-.04a2.05 2.05 0 0 1 2.9 2.9l-.04.04a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.03h.06a2.05 2.05 0 0 1 0 4.1H21A1.7 1.7 0 0 0 19.4 15Z"></path>
+        </svg>
+      </button>
+      <div class="theme-selector">
+      <div class="theme-dot active" style="background-color: #050505;" data-theme="default" title="Black"></div>
+      <div class="theme-dot" style="background-color: #f4f1e8;" data-theme="light" title="Light"></div>
+      <div class="theme-dot" style="background-color: #0d1f16;" data-theme="terminal" title="Terminal"></div>
+      <div class="theme-dot" style="background-color: #111827;" data-theme="slate" title="Slate"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main>
+    <h1 class="sr-only">AeroType typing test, daily challenge, code practice, and multiplayer typing races</h1>
+    <p class="sr-only">Practice with custom text, quotes, code snippets, and real-time races with friends or public matchmaking.</p>
+    
+    <!-- SINGLE PLAYER VIEW -->
+    <section id="view-single" class="view-section active">
+      <!-- Settings Panel -->
+      <div class="config-bar" id="single-config">
+        <div class="config-segment config-modifiers">
+          <button class="config-btn toggle-btn" id="punc-toggle" data-toggle="punctuation" data-value="off" title="Toggle punctuation">@ punctuation</button>
+          <button class="config-btn toggle-btn" id="numbers-toggle" data-toggle="numbers" data-value="off" title="Toggle numbers"># numbers</button>
+          <button class="config-btn toggle-btn" id="caps-toggle" data-toggle="caps" data-value="off" title="Toggle capitals">A caps</button>
+        </div>
+
+        <div class="config-segment config-modes">
+          <button class="config-btn active" id="mode-time" data-mode="time">time</button>
+          <button class="config-btn" id="mode-words" data-mode="words">words</button>
+          <button class="config-btn" id="mode-quote" data-mode="quote">quote</button>
+          <button class="config-btn" id="mode-custom" data-mode="custom">custom</button>
+          <button class="config-btn" id="mode-daily" data-mode="daily">daily</button>
+        </div>
+
+        <div class="config-segment config-limits" id="config-time-options">
+          <button class="config-btn" data-value="15">15</button>
+          <button class="config-btn active" data-value="30">30</button>
+          <button class="config-btn" data-value="60">60</button>
+          <button class="config-btn" data-value="120">120</button>
+        </div>
+
+        <div class="config-segment config-limits" id="config-words-options" style="display: none;">
+          <button class="config-btn" data-value="10">10</button>
+          <button class="config-btn active" data-value="25">25</button>
+          <button class="config-btn" data-value="50">50</button>
+          <button class="config-btn" data-value="100">100</button>
+          <input type="number" class="config-input" id="custom-word-count" min="5" max="300" placeholder="custom">
+        </div>
+
+        <div class="config-segment config-limits" id="config-quote-options" style="display: none;">
+          <button class="config-btn active" data-value="short">short</button>
+          <button class="config-btn" data-value="medium">medium</button>
+          <button class="config-btn" data-value="long">long</button>
+        </div>
+
+        <div class="config-segment config-quote-category" id="config-quote-category-group" style="display: none;">
+          <button class="config-btn active" data-quote-category="all">all</button>
+          <button class="config-btn" data-quote-category="motivational">motivational</button>
+          <button class="config-btn" data-quote-category="books">books</button>
+          <button class="config-btn" data-quote-category="tech">tech</button>
+          <button class="config-btn" data-quote-category="movies">movies</button>
+          <button class="config-btn" data-quote-category="short-sharp">short sharp</button>
+          <button class="config-btn" data-quote-category="formal">formal</button>
+          <button class="config-btn" data-quote-category="comments">comments</button>
+        </div>
+
+        <div class="config-segment config-difficulty" id="config-difficulty-group">
+          <button class="config-btn" id="diff-easy" data-value="easy">easy</button>
+          <button class="config-btn active" id="diff-medium" data-value="medium">medium</button>
+          <button class="config-btn" id="diff-hard" data-value="hard">hard</button>
+        </div>
+
+        <div class="config-segment config-pack" id="config-pack-group">
+          <button class="config-btn active" data-pack="standard">english</button>
+          <button class="config-btn" data-pack="multilang">languages</button>
+          <button class="config-btn" data-pack="programming">code</button>
+          <button class="config-btn" data-pack="common">common</button>
+          <button class="config-btn" data-pack="symbols">symbols</button>
+        </div>
+
+        <div class="config-segment config-language" id="config-language-group" style="display: none;">
+          <button class="config-btn active" data-language-pack="lang-hinglish">hinglish</button>
+          <button class="config-btn" data-language-pack="lang-spanish">spanish</button>
+          <button class="config-btn" data-language-pack="lang-french">french</button>
+          <button class="config-btn" data-language-pack="lang-german">german</button>
+        </div>
+
+        <div class="config-segment config-code-language" id="config-code-language-group" style="display: none;">
+          <button class="config-btn" data-code-pack="code-c">c</button>
+          <button class="config-btn" data-code-pack="code-csharp">c#</button>
+          <button class="config-btn" data-code-pack="code-java">java</button>
+          <button class="config-btn" data-code-pack="code-python">python</button>
+          <button class="config-btn active" data-code-pack="code-js">js</button>
+          <button class="config-btn" data-code-pack="code-ts">ts</button>
+          <button class="config-btn" data-code-pack="code-sql">sql</button>
+        </div>
+      </div>
+
+      <div class="custom-text-panel" id="config-custom-panel" style="display: none;">
+        <div class="custom-text-head">
+          <div>
+            <div class="custom-text-title">Custom Text</div>
+            <div class="custom-text-sub" id="custom-text-meta">Paste your own paragraph, code snippet, or article.</div>
+          </div>
+          <div class="custom-text-actions">
+            <button class="btn-secondary compact-btn" id="btn-custom-fill-sample" type="button">Use Sample</button>
+            <button class="btn-secondary compact-btn" id="btn-custom-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <textarea id="custom-text-input" class="custom-text-input" placeholder="Paste custom text here. The test will use exactly what you enter, including punctuation and casing."></textarea>
+      </div>
+
+      <div class="custom-text-panel challenge-panel" id="daily-challenge-panel" style="display: none;">
+        <div class="custom-text-head challenge-head">
+          <div>
+            <div class="custom-text-title">Daily Challenge</div>
+            <div class="custom-text-sub" id="daily-challenge-meta">One shared test for today.</div>
+          </div>
+          <div class="custom-text-actions">
+            <button class="btn-secondary compact-btn" id="btn-daily-refresh" type="button">Refresh Board</button>
+            <button class="btn-primary compact-btn" id="btn-daily-start" type="button">Start Today</button>
+          </div>
+        </div>
+        <div class="challenge-grid">
+          <div class="challenge-card">
+            <div class="challenge-label">streak</div>
+            <div class="challenge-value" id="daily-streak-value">0</div>
+            <div class="challenge-note" id="daily-streak-note">No streak yet</div>
+          </div>
+          <div class="challenge-card">
+            <div class="challenge-label">today</div>
+            <div class="challenge-value challenge-value-small" id="daily-summary-value">words / 40</div>
+            <div class="challenge-note" id="daily-summary-note">english medium</div>
+          </div>
+          <div class="challenge-card">
+            <div class="challenge-label">best</div>
+            <div class="challenge-value" id="daily-best-value">--</div>
+            <div class="challenge-note" id="daily-best-note">Local best</div>
+          </div>
+        </div>
+        <div class="challenge-board">
+          <div class="review-title">Today’s Leaderboard</div>
+          <div class="challenge-board-list" id="daily-board-list"></div>
+        </div>
+      </div>
+
+      <!-- Core Typing Arena -->
+      <div class="arena-wrapper" id="arena-single">
+        <!-- Live WPM Flashing HUD -->
+        <div class="wpm-flasher" id="wpm-flash">0</div>
+
+        <div class="ghost-lane" id="single-ghost-lane" style="display: none;">
+          <div class="ghost-lane-head">
+            <span id="single-ghost-label">Ghost Ready</span>
+            <span id="single-ghost-meta">Best replay loaded</span>
+          </div>
+          <div class="ghost-track">
+            <div class="ghost-track-bar ghost-track-bar-ghost" id="single-ghost-progress"></div>
+            <div class="ghost-track-bar ghost-track-bar-live" id="single-live-progress"></div>
+          </div>
+        </div>
+        
+        <div class="live-hud">
+          <div class="hud-item">
+            <div class="hud-val" id="hud-timer">30</div>
+            <div class="hud-lbl" id="hud-timer-label">Time</div>
+          </div>
+          <div class="hud-item">
+            <div class="hud-val" id="hud-wpm">0</div>
+            <div class="hud-lbl">WPM</div>
+          </div>
+          <div class="hud-item">
+            <div class="hud-val" id="hud-acc">100%</div>
+            <div class="hud-lbl">Accuracy</div>
+          </div>
+        </div>
+
+        <!-- Word Container -->
+        <div class="typing-box" id="typing-box-single">
+          <div class="caret" id="caret-single"></div>
+          <div class="words-container" id="words-container-single">
+            <!-- Words injected dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Hidden input for mobile & text entry capture -->
+        <input type="text" class="hidden-input" id="typing-input-single" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <!-- Focus Overlay -->
+        <div class="focus-overlay" id="focus-overlay-single">
+          <div class="focus-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <rect x="3.5" y="5.5" width="25" height="21" rx="6"></rect>
+              <path d="M9 13h6l3-4 5 6"></path>
+              <path d="M20 15h4"></path>
+              <path d="M8.5 20h3"></path>
+              <path d="M14.5 20h3"></path>
+              <path d="M20.5 20h3"></path>
+            </svg>
+          </div>
+          <div class="focus-text">Click or tap to focus typing test</div>
+          <div class="focus-sub">Press Esc or click back to pause</div>
+        </div>
+
+        <!-- Dynamic Tooltip Drawer (Dictionary Word Definition) -->
+        <div class="tooltip-container" id="tooltip-single">
+          <span class="tooltip-title" id="tooltip-word-single">word</span>
+          <span class="tooltip-text" id="tooltip-text-single">Select a word to see its definition here.</span>
+        </div>
+
+        <button class="mobile-focus-btn" id="mobile-focus-single" type="button">Tap Keyboard</button>
+
+        <!-- Restart Panel -->
+        <div class="arena-footer">
+          <div class="footer-tips">Tip: Press <kbd style="background: var(--surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border);">Tab</kbd> then <kbd style="background: var(--surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border);">Enter</kbd> to restart.</div>
+          <button class="restart-btn" id="restart-btn-single">
+            <span>R</span> Restart
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPE WITH FRIEND VIEW -->
+    <section id="view-friend" class="view-section">
+      <!-- Initial Lobby State -->
+      <div id="friend-menu" class="lobby-box">
+        <h2 class="lobby-title">Type with Friend</h2>
+        <p class="lobby-desc">Host a private online lobby and race friends in real time.</p>
+        
+        <div class="lobby-options">
+          <div class="lobby-card" id="btn-create-lobby">
+            <div class="lobby-icon">01</div>
+            <h3>Create a Team</h3>
+            <p>Get a unique 6-digit lobby code to share with friends.</p>
+          </div>
+          <div class="lobby-card" id="btn-show-join-lobby">
+            <div class="lobby-icon">02</div>
+            <h3>Join a Team</h3>
+            <p>Enter a 6-digit code to join a friend's typing lobby.</p>
+          </div>
+        </div>
+
+        <!-- Join Form -->
+        <div class="join-form" id="join-lobby-form">
+          <input type="text" class="input-box" id="lobby-code-input" placeholder="Enter 6-digit code" maxlength="6">
+          <input type="text" class="input-box" id="lobby-name-input" placeholder="Enter your name" maxlength="15">
+          <button class="btn-primary" id="btn-submit-join-lobby">Join Lobby</button>
+          <button class="btn-secondary" id="btn-back-lobby">Back</button>
+        </div>
+      </div>
+
+      <!-- Active Lobby View -->
+      <div id="friend-lobby" class="active-lobby-panel" style="display: none;">
+        <div class="lobby-header-grid">
+          <div>
+            <h2 class="lobby-title" id="lobby-state-title">Team Lobby</h2>
+            <p class="lobby-desc" style="margin-bottom: 0;">Customize your username and get ready to start!</p>
+          </div>
+          
+          <div class="lobby-code-box">
+            <span class="lobby-code-val" id="lobby-code-display">000000</span>
+            <button class="copy-btn" id="btn-copy-code" title="Copy lobby code">Copy Code</button>
+          </div>
+        </div>
+
+        <div class="lobby-status-strip">
+          <div id="lobby-settings-summary">settings: time 30s medium</div>
+          <div id="lobby-ready-count">ready: 1/1</div>
+          <div id="lobby-privacy-status">room: open</div>
+        </div>
+
+        <!-- Player list -->
+        <div class="lobby-members-grid" id="lobby-members-container">
+          <!-- Member cards will go here dynamically -->
+        </div>
+
+        <div class="lobby-actions">
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="text" class="input-box" id="lobby-self-name" placeholder="Change your name" style="width: 180px; text-align: left;">
+            <button class="btn-secondary" id="btn-ready-lobby">Toggle Ready</button>
+            <button class="btn-primary" id="btn-start-lobby" style="display: none;">Start Race</button>
+            <button class="btn-secondary" id="btn-lock-lobby" style="display: none;">Lock Room</button>
+            <button class="btn-secondary" id="btn-friend-rematch" style="display: none;">Rematch</button>
+            <button class="btn-secondary" id="btn-leave-lobby">Leave Team</button>
+          </div>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-panel-head">
+            <span>Lobby Chat</span>
+            <span id="friend-chat-status">Spectators can chat</span>
+          </div>
+          <div class="chat-messages" id="friend-chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" class="input-box chat-input" id="friend-chat-input" placeholder="Send a message to the room" maxlength="180">
+            <button class="btn-secondary" id="btn-friend-chat-send" type="button">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Co-Op Typing Arena -->
+      <div id="friend-race" class="race-wrapper" style="display: none;">
+        <div class="race-countdown" id="friend-race-countdown" style="display: none;">3</div>
+        <!-- Race tracks for competitors -->
+        <div class="race-tracks-container" id="friend-tracks">
+          <!-- Tracks dynamic injection -->
+        </div>
+
+        <!-- Live Typing Box -->
+        <div class="arena-wrapper" id="arena-friend">
+          <div class="live-hud">
+            <div class="hud-item">
+              <div class="hud-val" id="hud-timer-friend">30</div>
+              <div class="hud-lbl">Time Left</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-val" id="hud-wpm-friend">0</div>
+              <div class="hud-lbl">WPM</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-val" id="hud-acc-friend">100%</div>
+              <div class="hud-lbl">Accuracy</div>
+            </div>
+          </div>
+
+          <div class="typing-box" id="typing-box-friend">
+            <div class="caret" id="caret-friend"></div>
+            <div class="words-container" id="words-container-friend"></div>
+          </div>
+          <input type="text" class="hidden-input" id="typing-input-friend" autocomplete="off" autocapitalize="off" spellcheck="false">
+          
+          <div class="focus-overlay" id="focus-overlay-friend">
+            <div class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <rect x="3.5" y="5.5" width="25" height="21" rx="6"></rect>
+                <path d="M9 13h6l3-4 5 6"></path>
+                <path d="M20 15h4"></path>
+                <path d="M8.5 20h3"></path>
+                <path d="M14.5 20h3"></path>
+                <path d="M20.5 20h3"></path>
+              </svg>
+            </div>
+            <div class="focus-text">Click to start typing!</div>
+          </div>
+
+          <div class="tooltip-container" id="tooltip-friend">
+            <span class="tooltip-title" id="tooltip-word-friend">word</span>
+            <span class="tooltip-text" id="tooltip-text-friend">Definitions load dynamically.</span>
+          </div>
+
+          <button class="mobile-focus-btn" id="mobile-focus-friend" type="button">Tap Keyboard</button>
+        </div>
+
+        <div class="chat-panel race-chat-panel">
+          <div class="chat-panel-head">
+            <span>Race Chat</span>
+            <span>Lobby stays live during the race</span>
+          </div>
+          <div class="chat-messages" id="friend-race-chat-messages"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLIC MATCH / MATCHMAKER VIEW -->
+    <section id="view-random" class="view-section">
+      <!-- Matchmaker Landing -->
+      <div id="random-menu" class="lobby-box">
+        <h2 class="lobby-title">Public Multiplayer Match</h2>
+        <p class="lobby-desc">Enter your username and race a live public player, with practice racers as fallback.</p>
+        
+        <div class="modal-input-group" style="max-width: 300px; margin: 0 auto 20px auto;">
+          <input type="text" class="input-box" id="random-player-name" placeholder="Enter your name" maxlength="15">
+        </div>
+        <button class="btn-primary" id="btn-start-matchmaking">Find a Match</button>
+      </div>
+
+      <!-- Matchmaker Queue Screen -->
+      <div id="random-searching" class="matchmaker-panel" style="display: none;">
+        <div class="radar-wrapper">
+          <div class="radar-sweep"></div>
+          <div class="radar-dots"></div>
+          <div class="radar-dots"></div>
+        </div>
+        <div class="matchmaker-badge" id="matchmaker-status-badge">Searching</div>
+        <h2 class="lobby-title">Finding Competitors...</h2>
+        <p class="lobby-desc" id="matchmaker-status-text">Matching you with active players globally...</p>
+        
+        <ul class="match-list-searching" id="matchmaker-logs">
+          <!-- logs injected here -->
+        </ul>
+        
+        <button class="btn-secondary" id="btn-cancel-matchmaking">Cancel Queue</button>
+      </div>
+
+      <!-- Active Public Race Arena -->
+      <div id="random-race" class="race-wrapper" style="display: none;">
+        <div class="race-countdown" id="random-race-countdown" style="display: none;">3</div>
+        <!-- Track container -->
+        <div class="race-tracks-container" id="random-tracks">
+          <!-- lanes injected here -->
+        </div>
+
+        <!-- Live Typing Box -->
+        <div class="arena-wrapper" id="arena-random">
+          <div class="live-hud">
+            <div class="hud-item">
+              <div class="hud-val" id="hud-timer-random">30</div>
+              <div class="hud-lbl">Time Left</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-val" id="hud-wpm-random">0</div>
+              <div class="hud-lbl">WPM</div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-val" id="hud-acc-random">100%</div>
+              <div class="hud-lbl">Accuracy</div>
+            </div>
+          </div>
+
+          <div class="typing-box" id="typing-box-random">
+            <div class="caret" id="caret-random"></div>
+            <div class="words-container" id="words-container-random"></div>
+          </div>
+          <input type="text" class="hidden-input" id="typing-input-random" autocomplete="off" autocapitalize="off" spellcheck="false">
+          
+          <div class="focus-overlay" id="focus-overlay-random">
+            <div class="focus-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <rect x="3.5" y="5.5" width="25" height="21" rx="6"></rect>
+                <path d="M9 13h6l3-4 5 6"></path>
+                <path d="M20 15h4"></path>
+                <path d="M8.5 20h3"></path>
+                <path d="M14.5 20h3"></path>
+                <path d="M20.5 20h3"></path>
+              </svg>
+            </div>
+            <div class="focus-text">Click to start typing!</div>
+          </div>
+
+          <div class="tooltip-container" id="tooltip-random">
+            <span class="tooltip-title" id="tooltip-word-random">word</span>
+            <span class="tooltip-text" id="tooltip-text-random">Definitions load dynamically.</span>
+          </div>
+
+          <button class="mobile-focus-btn" id="mobile-focus-random" type="button">Tap Keyboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCORE / RESULTS DASHBOARD VIEW -->
+    <section id="view-results" class="view-section">
+      <div class="results-panel">
+        <h2 class="lobby-title" style="text-align: center; font-size: 32px;" id="results-headline">Test Results</h2>
+        <p class="lobby-desc" style="text-align: center;" id="results-subhead">Fantastic typing performance!</p>
+
+        <!-- Scoreboard Cards -->
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-title">Net Speed</div>
+            <div class="result-value" id="result-wpm">0</div>
+            <div class="result-subvalue">Average WPM</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Raw Speed</div>
+            <div class="result-value" id="result-raw">0</div>
+            <div class="result-subvalue">Raw WPM</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Accuracy</div>
+            <div class="result-value" id="result-acc">0%</div>
+            <div class="result-subvalue">Total Precision</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Consistency</div>
+            <div class="result-value" id="result-consistency">0%</div>
+            <div class="result-subvalue">Speed Stability</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Time Taken</div>
+            <div class="result-value" id="result-time">0s</div>
+            <div class="result-subvalue">Total Duration</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Mistakes</div>
+            <div class="result-value" id="result-mistakes">0</div>
+            <div class="result-subvalue">Wrong Words</div>
+          </div>
+          <div class="result-card">
+            <div class="result-title">Characters</div>
+            <div class="result-value compact-result" id="result-chars">0/0/0/0</div>
+            <div class="result-subvalue">Correct / Wrong / Extra / Missed</div>
+          </div>
+          <div class="result-card" id="results-card-best">
+            <div class="result-title">Personal Best</div>
+            <div class="result-value" id="result-best">0</div>
+            <div class="result-subvalue" id="result-best-desc">Saved locally</div>
+          </div>
+          <div class="result-card" id="results-card-rank">
+            <div class="result-title">Lobby Rank</div>
+            <div class="result-value" id="result-rank">#1</div>
+            <div class="result-subvalue" id="result-rank-desc">Winner!</div>
+          </div>
+        </div>
+
+        <div class="results-chart-panel" id="results-chart-panel">
+          <div class="review-title">Speed Graph</div>
+          <canvas id="results-wpm-chart" width="900" height="220"></canvas>
+        </div>
+
+        <div class="results-words-review replay-panel" id="results-replay-panel">
+          <div class="review-title">Replay & Ghost</div>
+          <div class="replay-toolbar">
+            <button class="btn-secondary compact-btn" id="btn-results-replay">Replay This Run</button>
+            <button class="btn-secondary compact-btn" id="btn-results-ghost">Race This Ghost</button>
+          </div>
+          <input type="range" min="0" max="0" value="0" id="replay-scrubber" class="replay-scrubber">
+          <div class="replay-meta" id="replay-sample-meta">Replay data will appear here after a run.</div>
+        </div>
+
+        <div class="results-words-review">
+          <div class="review-title">Local Leaderboard</div>
+          <div class="leaderboard-list" id="results-leaderboard-list"></div>
+        </div>
+
+        <!-- Word definition review database -->
+        <div class="results-words-review">
+          <div class="review-title">Mistake Review</div>
+          <div class="review-list" id="results-definitions-list">
+            <!-- review words injected here -->
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="results-footer">
+          <button class="btn-primary" id="btn-results-again">Test Again</button>
+          <button class="btn-secondary" id="btn-results-rematch" style="display: none;">Rematch</button>
+          <button class="btn-secondary" id="btn-practice-missed" style="display: none;">Practice Missed</button>
+          <button class="btn-secondary" id="btn-results-nav-home">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-content" aria-labelledby="seo-content-title">
+      <div class="seo-content-shell">
+        <div class="seo-content-head">
+          <div class="seo-kicker">About AeroType</div>
+          <h2 id="seo-content-title">Typing practice for daily speed work, code drills, and multiplayer races</h2>
+          <p class="seo-intro">
+            AeroType is a browser-based typing test built for repeat practice. You can run timed tests, practice a fixed number
+            of words, type quotes, paste custom text, train on code-style syntax, and race other players in private or public matches.
+          </p>
+        </div>
+
+        <div class="seo-feature-grid">
+          <article class="seo-card">
+            <h3>Typing test modes</h3>
+            <p>
+              Practice with time mode, word-count mode, quote mode, daily challenges, and custom text mode. The custom text flow
+              keeps punctuation and letter casing exactly as entered so article practice and interview prep feel accurate.
+            </p>
+          </article>
+          <article class="seo-card">
+            <h3>Code typing practice</h3>
+            <p>
+              AeroType includes code-oriented word pools for C, C sharp, Java, Python, JavaScript, TypeScript, and SQL. That makes it
+              useful for typing braces, keywords, symbols, and programming-style vocabulary instead of plain English only.
+            </p>
+          </article>
+          <article class="seo-card">
+            <h3>Multiplayer typing race</h3>
+            <p>
+              You can host a friend lobby with your own settings, share a lobby code, and race multiple players in real time. Public
+              matchmaking also supports countdowns, reconnect handling, and fallback bots when a live player is not found in time.
+            </p>
+          </article>
+          <article class="seo-card">
+            <h3>Daily challenge and replay tools</h3>
+            <p>
+              The daily challenge gives one shared test per day with a local streak and a shared leaderboard. Replay data and ghost
+              runs also let you compare a new attempt against your own saved best pace.
+            </p>
+          </article>
+        </div>
+
+        <div class="seo-columns">
+          <article class="seo-card seo-prose">
+            <h3>Who AeroType is for</h3>
+            <p>
+              AeroType works well for students, developers, competitive typists, interview candidates, and anyone trying to improve
+              typing accuracy under realistic constraints. Instead of only repeating simple word lists, you can switch between common
+              English, multilingual pools, code-heavy content, and curated quote categories.
+            </p>
+            <p>
+              That range matters because typing improvement is not just about one speed number. It is also about accuracy, rhythm,
+              handling punctuation, switching contexts quickly, and learning to stay consistent when the content changes.
+            </p>
+          </article>
+          <article class="seo-card seo-prose">
+            <h3>How to use it well</h3>
+            <p>
+              Short timed tests are useful for raw speed, word-count tests help with pacing, and quote mode is better for natural
+              sentence flow. Code mode is the better choice when you want to practice symbols and syntax instead of normal prose.
+            </p>
+            <p>
+              For longer-term improvement, daily challenges and saved ghosts give a simple progression loop: run the shared test,
+              review mistakes, and then replay your pace on the next attempt.
+            </p>
+          </article>
+        </div>
+
+        <div class="seo-faq">
+          <article class="seo-card seo-prose">
+            <h3>What makes this typing test different?</h3>
+            <p>
+              AeroType combines normal typing tests with custom text, code typing, daily challenges, public matchmaking, and friend
+              lobbies in one interface. It is designed as a working practice tool rather than a static words-only demo.
+            </p>
+          </article>
+          <article class="seo-card seo-prose">
+            <h3>Can you practice with your own paragraph or article?</h3>
+            <p>
+              Yes. Custom text mode lets you paste your own paragraph, code snippet, notes, or reading material and type that exact
+              content with the original punctuation and letter casing preserved.
+            </p>
+          </article>
+          <article class="seo-card seo-prose">
+            <h3>Does AeroType support multiplayer typing races?</h3>
+            <p>
+              Yes. You can create a private friend lobby with adjustable settings or join public matchmaking to race live players.
+              If no live public opponent is available in time, the system can fall back to bot competition so a run still starts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Popup toast notifications -->
+  <div class="toast" id="toast-notification">Notification Message</div>
+
+  <!-- Setup modal dialog overlays -->
+  <div id="lobby-name-modal" class="overlay-modal" style="display: none;">
+    <div class="modal-content">
+      <h3 class="modal-title">Lobby Configuration</h3>
+      <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 15px;">Set your driver name before creating a team.</p>
+      <input type="text" class="input-box" id="lobby-host-name-input" placeholder="Enter your name" style="width: 100%; text-align: left; margin-bottom: 20px;" maxlength="15">
+      <div class="friend-setup-panel">
+        <div class="friend-setup-row">
+          <span class="friend-setup-label">mode</span>
+          <button class="config-btn friend-config-btn active" data-friend-mode="time">time</button>
+          <button class="config-btn friend-config-btn" data-friend-mode="words">words</button>
+          <button class="config-btn friend-config-btn" data-friend-mode="quote">quote</button>
+        </div>
+        <div class="friend-setup-row friend-setting-group" id="friend-time-options">
+          <span class="friend-setup-label">time</span>
+          <button class="config-btn friend-config-btn" data-friend-value="15">15</button>
+          <button class="config-btn friend-config-btn active" data-friend-value="30">30</button>
+          <button class="config-btn friend-config-btn" data-friend-value="60">60</button>
+          <button class="config-btn friend-config-btn" data-friend-value="120">120</button>
+        </div>
+        <div class="friend-setup-row friend-setting-group" id="friend-words-options" style="display: none;">
+          <span class="friend-setup-label">words</span>
+          <button class="config-btn friend-config-btn" data-friend-value="10">10</button>
+          <button class="config-btn friend-config-btn active" data-friend-value="25">25</button>
+          <button class="config-btn friend-config-btn" data-friend-value="50">50</button>
+          <button class="config-btn friend-config-btn" data-friend-value="100">100</button>
+        </div>
+        <div class="friend-setup-row friend-setting-group" id="friend-quote-options" style="display: none;">
+          <span class="friend-setup-label">quote</span>
+          <button class="config-btn friend-config-btn active" data-friend-value="short">short</button>
+          <button class="config-btn friend-config-btn" data-friend-value="medium">medium</button>
+          <button class="config-btn friend-config-btn" data-friend-value="long">long</button>
+        </div>
+        <div class="friend-setup-row" id="friend-quote-category-options" style="display: none;">
+          <span class="friend-setup-label">category</span>
+          <button class="config-btn friend-config-btn active" data-friend-quote-category="all">all</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="motivational">motivational</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="books">books</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="tech">tech</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="movies">movies</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="short-sharp">short sharp</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="formal">formal</button>
+          <button class="config-btn friend-config-btn" data-friend-quote-category="comments">comments</button>
+        </div>
+        <div class="friend-setup-row friend-setting-group" id="friend-difficulty-options">
+          <span class="friend-setup-label">difficulty</span>
+          <button class="config-btn friend-config-btn" data-friend-value="easy">easy</button>
+          <button class="config-btn friend-config-btn active" data-friend-value="medium">medium</button>
+          <button class="config-btn friend-config-btn" data-friend-value="hard">hard</button>
+        </div>
+        <div class="friend-setup-row" id="friend-pack-options">
+          <span class="friend-setup-label">pack</span>
+          <button class="config-btn friend-config-btn active" data-friend-pack="standard">english</button>
+          <button class="config-btn friend-config-btn" data-friend-pack="multilang">languages</button>
+          <button class="config-btn friend-config-btn" data-friend-pack="programming">code</button>
+          <button class="config-btn friend-config-btn" data-friend-pack="common">common</button>
+          <button class="config-btn friend-config-btn" data-friend-pack="symbols">symbols</button>
+        </div>
+        <div class="friend-setup-row" id="friend-language-options" style="display: none;">
+          <span class="friend-setup-label">language</span>
+          <button class="config-btn friend-config-btn active" data-friend-language-pack="lang-hinglish">hinglish</button>
+          <button class="config-btn friend-config-btn" data-friend-language-pack="lang-spanish">spanish</button>
+          <button class="config-btn friend-config-btn" data-friend-language-pack="lang-french">french</button>
+          <button class="config-btn friend-config-btn" data-friend-language-pack="lang-german">german</button>
+        </div>
+        <div class="friend-setup-row" id="friend-code-language-options" style="display: none;">
+          <span class="friend-setup-label">language</span>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-c">c</button>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-csharp">c#</button>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-java">java</button>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-python">python</button>
+          <button class="config-btn friend-config-btn active" data-friend-code-pack="code-js">js</button>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-ts">ts</button>
+          <button class="config-btn friend-config-btn" data-friend-code-pack="code-sql">sql</button>
+        </div>
+        <div class="friend-setup-row friend-setup-modifiers">
+          <button class="config-btn friend-config-btn friend-toggle-btn active" id="friend-spectators-toggle" data-friend-toggle="allowSpectators" data-value="on">spectators on</button>
+          <button class="config-btn friend-config-btn friend-toggle-btn" id="friend-punc-toggle" data-friend-toggle="punctuation" data-value="off">@ punctuation</button>
+          <button class="config-btn friend-config-btn friend-toggle-btn" id="friend-numbers-toggle" data-friend-toggle="numbers" data-value="off"># numbers</button>
+          <button class="config-btn friend-config-btn friend-toggle-btn" id="friend-caps-toggle" data-friend-toggle="caps" data-value="off">A caps</button>
+        </div>
+        <div class="friend-setup-row">
+          <span class="friend-setup-label">privacy</span>
+          <button class="config-btn friend-config-btn active" data-friend-privacy="open">open</button>
+          <button class="config-btn friend-config-btn" data-friend-privacy="locked">locked</button>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn-secondary" id="btn-cancel-name-modal">Cancel</button>
+        <button class="btn-primary" id="btn-submit-name-modal">Create Team</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="overlay-modal" style="display: none;">
+    <div class="modal-content settings-modal-content">
+      <div class="modal-heading-row">
+        <h3 class="modal-title">Settings</h3>
+        <button class="copy-btn" id="settings-close-btn">Close</button>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-section">
+          <div class="settings-title">Theme</div>
+          <div class="settings-swatches" id="settings-theme-swatches"></div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Theme Creator</div>
+          <input type="text" class="input-box settings-text-input" id="custom-theme-name" placeholder="Theme name" maxlength="18">
+          <div class="theme-editor-grid" id="theme-editor-grid">
+            <label class="theme-editor-field"><span>background</span><input type="color" id="theme-color-bg" value="#050505"></label>
+            <label class="theme-editor-field"><span>surface</span><input type="color" id="theme-color-surface" value="#101010"></label>
+            <label class="theme-editor-field"><span>text</span><input type="color" id="theme-color-text-main" value="#f5f5f5"></label>
+            <label class="theme-editor-field"><span>sub text</span><input type="color" id="theme-color-text-sub" value="#777777"></label>
+            <label class="theme-editor-field"><span>accent</span><input type="color" id="theme-color-accent" value="#ffffff"></label>
+            <label class="theme-editor-field"><span>error</span><input type="color" id="theme-color-error" value="#ff9aa2"></label>
+            <label class="theme-editor-field"><span>caret</span><input type="color" id="theme-color-caret" value="#ffffff"></label>
+          </div>
+          <div class="replay-toolbar">
+            <button class="btn-secondary compact-btn" id="btn-theme-save" type="button">Save Theme</button>
+            <button class="btn-secondary compact-btn" id="btn-theme-reset-editor" type="button">Use Current</button>
+          </div>
+          <div class="settings-swatches custom-theme-list" id="custom-theme-swatches"></div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Live WPM</div>
+          <label class="settings-check"><input type="checkbox" id="setting-live-wpm"> show live WPM</label>
+          <div class="segmented-setting" data-setting-group="wpmSize">
+            <button data-setting-value="small">small</button>
+            <button data-setting-value="medium">medium</button>
+            <button data-setting-value="large">large</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Typing UI</div>
+          <div class="segmented-setting" data-setting-group="textSize">
+            <button data-setting-value="compact">compact</button>
+            <button data-setting-value="normal">normal</button>
+            <button data-setting-value="large">large</button>
+          </div>
+          <div class="segmented-setting" data-setting-group="caretStyle">
+            <button data-setting-value="bar">bar</button>
+            <button data-setting-value="block">block</button>
+            <button data-setting-value="underline">underline</button>
+          </div>
+          <label class="settings-check"><input type="checkbox" id="setting-smooth-caret"> smooth caret</label>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Feedback</div>
+          <label class="settings-check"><input type="checkbox" id="setting-sound"> sound effects</label>
+          <label class="settings-check"><input type="checkbox" id="setting-caps-warning"> caps lock warning</label>
+          <label class="settings-check"><input type="checkbox" id="setting-definitions"> word definitions</label>
+          <label class="settings-check"><input type="checkbox" id="setting-result-graph"> result graph</label>
+          <label class="settings-check"><input type="checkbox" id="setting-focus-mode"> focus mode</label>
+          <label class="settings-check"><input type="checkbox" id="setting-reduced-motion"> reduced motion</label>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Defaults</div>
+          <button class="btn-secondary settings-wide-btn" id="settings-save-defaults">Save current test setup</button>
+          <button class="btn-secondary settings-wide-btn" id="settings-reset-btn">Reset settings</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">App</div>
+          <button class="btn-secondary settings-wide-btn" id="btn-install-app" type="button">Install AeroType</button>
+          <div class="settings-helper-text" id="install-status-text">Offline typing will be available after the app is installed or cached once.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="command-palette" class="overlay-modal" style="display: none;">
+    <div class="modal-content command-modal-content">
+      <input type="text" class="input-box" id="command-input" placeholder="Type a command..." autocomplete="off">
+      <div class="command-list" id="command-list"></div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="multiplayer.js"></script>
+</body>
+</html>
