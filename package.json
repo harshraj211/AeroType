@@ -1,0 +1,15 @@
+{
+  "name": "aerotype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AeroType typing test with real-time Socket.IO multiplayer lobbies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  }
+}
